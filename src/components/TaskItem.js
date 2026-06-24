@@ -11,29 +11,48 @@ function TaskItem({ task, index, toggleTask, deleteTask, editTask }) {
   };
 
   return (
-    <li>
+    <li className="flex justify-between items-center mb-2">
       {isEditing ? (
         <>
           <input
+            className="border px-2 py-1 rounded"
             value={newText}
             onChange={(e) => setNewText(e.target.value)}
           />
-          <button onClick={handleEdit}>Save</button>
+
+          <button
+            className="ml-2 text-green-500"
+            onClick={handleEdit}
+          >
+            Save
+          </button>
         </>
       ) : (
         <>
           <span
+            className={`cursor-pointer ${
+              task.completed ? "line-through text-gray-400" : ""
+            }`}
             onClick={() => toggleTask(index)}
-            style={{
-              textDecoration: task.completed ? "line-through" : "none",
-              cursor: "pointer",
-            }}
           >
             {task.text}
           </span>
 
-          <button onClick={() => setIsEditing(true)}>✏️</button>
-          <button onClick={() => deleteTask(index)}>❌</button>
+          <div>
+            <button
+              className="ml-2 text-yellow-500"
+              onClick={() => setIsEditing(true)}
+            >
+              ✏️
+            </button>
+
+            <button
+              className="ml-2 text-red-500"
+              onClick={() => deleteTask(index)}
+            >
+              ❌
+            </button>
+          </div>
         </>
       )}
     </li>
